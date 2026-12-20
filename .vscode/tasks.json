@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "TraceVault: install dependencies",
+      "type": "shell",
+      "command": "python3 -m pip install -r requirements.txt",
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "TraceVault: run server (8081)",
+      "type": "shell",
+      "command": "./run.sh",
+      "problemMatcher": [],
+      "group": "none",
+      "isBackground": true
+    },
+    {
+      "label": "TraceVault: run smoke test",
+      "type": "shell",
+      "command": "./tests/smoke-test.sh",
+      "problemMatcher": []
+    }
+  ]
+}

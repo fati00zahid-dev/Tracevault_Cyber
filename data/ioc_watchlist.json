@@ -1,0 +1,519 @@
+{
+  "updated": "2026-12-18",
+  "note": "Built-in local IOC watchlist for the TraceVault training lab: malicious hashes, C2/phishing infrastructure, ransomware extensions, LOLBins, attack-tool keywords and phishing patterns — each mapped to severity (LOW/MEDIUM/HIGH/CRITICAL) and MITRE ATT&CK technique IDs. Entries are industry-standard test indicators (EICAR), public reporting references, clearly fictional *.example infrastructure or TraceVault training markers. Checks run entirely on this host — no external reputation services are contacted.",
+  "entries": [
+    {
+      "type": "hash",
+      "value": "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f",
+      "label": "EICAR standard anti-malware test file (SHA-256)",
+      "severity": "high",
+      "source": "EICAR / AV-TEST",
+      "mitre": "",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "hash",
+      "value": "7747ffea1449b4bacc9c01cedfe4d09068468d2fe0d63b33bce4cd528f1b4cce",
+      "label": "TraceVault training IOC marker payload (SHA-256 of TRACEVAULT-TRAINING-IOC-MARKER)",
+      "severity": "medium",
+      "source": "TraceVault lab",
+      "mitre": "",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "ip",
+      "value": "185.220.101.1",
+      "label": "Tor exit node frequently seen in C2 beaconing drills",
+      "severity": "high",
+      "source": "Public Tor exit lists (training sample)",
+      "mitre": "T1090.003",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "ip",
+      "value": "185.220.100.0/22",
+      "label": "Tor exit relay range (training sample)",
+      "severity": "medium",
+      "source": "Public Tor exit lists (training sample)",
+      "mitre": "T1090.003",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "ip",
+      "value": "203.0.113.66",
+      "label": "TEST-NET-3 documentation address used as fictional C2 in labs",
+      "severity": "medium",
+      "source": "TraceVault lab (RFC 5737)",
+      "mitre": "T1071",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "domain",
+      "value": "phish.example",
+      "label": "Fictional phishing landing domain (training)",
+      "severity": "high",
+      "source": "TraceVault lab (RFC 2606)",
+      "mitre": "T1566.002",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "domain",
+      "value": "c2.example",
+      "label": "Fictional command-and-control domain (training)",
+      "severity": "high",
+      "source": "TraceVault lab (RFC 2606)",
+      "mitre": "T1071.004",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "domain",
+      "value": "exfil.example",
+      "label": "Fictional data-exfiltration domain (training)",
+      "severity": "high",
+      "source": "TraceVault lab (RFC 2606)",
+      "mitre": "T1041",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "domain",
+      "value": "ransom.example",
+      "label": "Fictional ransom payment domain (training)",
+      "severity": "critical",
+      "source": "TraceVault lab (RFC 2606)",
+      "mitre": "T1486",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "mimikatz",
+      "label": "Credential dumping tooling",
+      "severity": "critical",
+      "source": "MITRE T1003",
+      "mitre": "T1003.001",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "invoke-mimikatz",
+      "label": "PowerShell credential dumping wrapper",
+      "severity": "critical",
+      "source": "MITRE T1003.001",
+      "mitre": "T1003.001",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "cobalt strike",
+      "label": "Commercial post-exploitation framework",
+      "severity": "critical",
+      "source": "MITRE T1562",
+      "mitre": "T1219",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "metasploit",
+      "label": "Exploitation framework",
+      "severity": "high",
+      "source": "MITRE T1587",
+      "mitre": "T1588.005",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "procdump",
+      "label": "Process dump utility often abused for LSASS access",
+      "severity": "medium",
+      "source": "MITRE T1003.001",
+      "mitre": "T1003.001",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "lsass",
+      "label": "Local Security Authority process targeted for credential theft",
+      "severity": "high",
+      "source": "MITRE T1003",
+      "mitre": "T1003.001",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "powershell -enc",
+      "label": "Encoded PowerShell execution",
+      "severity": "high",
+      "source": "MITRE T1059.001",
+      "mitre": "T1059.001",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "certutil -urlcache",
+      "label": "Living-off-the-land binary download",
+      "severity": "high",
+      "source": "MITRE T1105",
+      "mitre": "T1105",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "bitsadmin /transfer",
+      "label": "BITS background transfer abuse",
+      "severity": "medium",
+      "source": "MITRE T1197",
+      "mitre": "T1197",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "reverse shell",
+      "label": "Outbound interactive control channel",
+      "severity": "high",
+      "source": "TraceVault lab",
+      "mitre": "T1059.004",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "nc -e /bin/sh",
+      "label": "Netcat reverse shell one-liner",
+      "severity": "critical",
+      "source": "TraceVault lab",
+      "mitre": "T1059.004",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "wannacry",
+      "label": "Ransomware family indicator",
+      "severity": "critical",
+      "source": "Malware family index",
+      "mitre": "T1486",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "ransomware",
+      "label": "Ransomware activity language",
+      "severity": "high",
+      "source": "TraceVault lab",
+      "mitre": "T1486",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "payment in bitcoin",
+      "label": "Ransom demand language",
+      "severity": "high",
+      "source": "TraceVault lab",
+      "mitre": "T1486",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "golden ticket",
+      "label": "Kerberos forging technique",
+      "severity": "high",
+      "source": "MITRE T1558.001",
+      "mitre": "T1558.001",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "kerberoast",
+      "label": "Kerberoasting attack technique",
+      "severity": "high",
+      "source": "MITRE T1558.003",
+      "mitre": "T1558.003",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "bloodhound",
+      "label": "Active Directory attack path enumeration",
+      "severity": "medium",
+      "source": "MITRE T1087",
+      "mitre": "T1087.002",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "keyword",
+      "value": "impacket",
+      "label": "Python post-exploitation protocol toolkit",
+      "severity": "high",
+      "source": "MITRE T1021",
+      "mitre": "T1021.002",
+      "note": "",
+      "enabled": true
+    },
+    {
+      "type": "hash",
+      "value": "50977f737d8efed2727e66ab44253589b85407f4addfd8cc409d2728a3c5c2f1",
+      "label": "WannaCry family drill marker (SHA-256)",
+      "severity": "critical",
+      "source": "TraceVault training pack",
+      "mitre": "T1486",
+      "note": "Fires on files labelled with the WannaCry drill marker."
+    },
+    {
+      "type": "hash",
+      "value": "5f1275b65ec845d552f6dc9a4e24f11277322f9e1c71f4a10615c76004d5bb42",
+      "label": "NotPetya family drill marker (SHA-256)",
+      "severity": "critical",
+      "source": "TraceVault training pack",
+      "mitre": "T1486",
+      "note": "Destructive-wiper family drill marker."
+    },
+    {
+      "type": "hash",
+      "value": "e344d04b3e95975b1ff143ea9dae51d3f126005135c08cde1a5a0775ce7f7612",
+      "label": "Ransom demand note content marker (SHA-256)",
+      "severity": "high",
+      "source": "TraceVault training pack",
+      "mitre": "T1486",
+      "note": "Flags ransom-note style payloads at registration."
+    },
+    {
+      "type": "ip",
+      "value": "192.0.2.0/24",
+      "label": "TEST-NET-1 range used as fictional C2 in labs",
+      "severity": "medium",
+      "source": "TraceVault lab (RFC 5737)",
+      "mitre": "T1071",
+      "note": "Documentation range — never real traffic."
+    },
+    {
+      "type": "ip",
+      "value": "198.51.100.0/24",
+      "label": "TEST-NET-2 range used as fictional exfil endpoint",
+      "severity": "medium",
+      "source": "TraceVault lab (RFC 5737)",
+      "mitre": "T1041",
+      "note": "Documentation range — never real traffic."
+    },
+    {
+      "type": "domain",
+      "value": "evil-c2.example",
+      "label": "Fictional Cobalt-Strike style C2 domain",
+      "severity": "critical",
+      "source": "TraceVault lab (RFC 2606)",
+      "mitre": "T1071.001",
+      "note": "Beaconing drills point here."
+    },
+    {
+      "type": "domain",
+      "value": "phish-login.example",
+      "label": "Fictional credential-harvesting page",
+      "severity": "high",
+      "source": "TraceVault lab (RFC 2606)",
+      "mitre": "T1566.002",
+      "note": "Fake SSO/login clone drills."
+    },
+    {
+      "type": "domain",
+      "value": "dropzone.example",
+      "label": "Fictional payload staging / dropzone domain",
+      "severity": "high",
+      "source": "TraceVault lab (RFC 2606)",
+      "mitre": "T1105",
+      "note": "Second-stage download host in labs."
+    },
+    {
+      "type": "extension",
+      "value": ".wncry",
+      "label": "WannaCry ransomware extension",
+      "severity": "critical",
+      "source": "Public reporting (training reference)",
+      "mitre": "T1486",
+      "note": "Matched against evidence file names."
+    },
+    {
+      "type": "extension",
+      "value": ".locked",
+      "label": "Generic ransomware lock extension",
+      "severity": "high",
+      "source": "TraceVault training pack",
+      "mitre": "T1486",
+      "note": "Matched against evidence file names."
+    },
+    {
+      "type": "extension",
+      "value": ".crypt",
+      "label": "Generic ransomware encryption extension",
+      "severity": "high",
+      "source": "TraceVault training pack",
+      "mitre": "T1486",
+      "note": "Matched against evidence file names."
+    },
+    {
+      "type": "extension",
+      "value": ".wannacry",
+      "label": "WannaCry variant extension",
+      "severity": "critical",
+      "source": "Public reporting (training reference)",
+      "mitre": "T1486",
+      "note": "Matched against evidence file names."
+    },
+    {
+      "type": "lolbin",
+      "value": "certutil.exe -urlcache",
+      "label": "certutil used as downloader",
+      "severity": "high",
+      "source": "MITRE T1105 / LOLBAS",
+      "mitre": "T1105",
+      "note": "Living-off-the-land binary fetch."
+    },
+    {
+      "type": "lolbin",
+      "value": "mshta vbscript",
+      "label": "MShta executing inline VBScript",
+      "severity": "high",
+      "source": "MITRE T1218.005 / LOLBAS",
+      "mitre": "T1218.005",
+      "note": "Scriptlet execution proxy."
+    },
+    {
+      "type": "lolbin",
+      "value": "wmic process call create",
+      "label": "WMIC remote/process creation",
+      "severity": "medium",
+      "source": "MITRE T1047 / LOLBAS",
+      "mitre": "T1047",
+      "note": "Living-off-the-land process spawn."
+    },
+    {
+      "type": "lolbin",
+      "value": "regsvr32 /s /n /u",
+      "label": "Regsvr32 squiblydoo-style execution",
+      "severity": "high",
+      "source": "MITRE T1218.010 / LOLBAS",
+      "mitre": "T1218.010",
+      "note": "COM-scriptlet loading."
+    },
+    {
+      "type": "lolbin",
+      "value": "rundll32 javascript:",
+      "label": "Rundll32 with inline JavaScript",
+      "severity": "high",
+      "source": "MITRE T1218.007 / LOLBAS",
+      "mitre": "T1218.007",
+      "note": "JScript re-use via rundll32."
+    },
+    {
+      "type": "tool",
+      "value": "rubeus",
+      "label": "Rubeus Kerberos abuse toolkit",
+      "severity": "critical",
+      "source": "Public tooling (training reference)",
+      "mitre": "T1558.003",
+      "note": "AS-REP roasting / ticket abuse."
+    },
+    {
+      "type": "tool",
+      "value": "sharphound",
+      "label": "SharpHound BloodHound collector",
+      "severity": "high",
+      "source": "Public tooling (training reference)",
+      "mitre": "T1087.002",
+      "note": "AD relationship enumeration."
+    },
+    {
+      "type": "tool",
+      "value": "responder.py",
+      "label": "Responder LLMNR/NBT-NS poisoning",
+      "severity": "high",
+      "source": "Public tooling (training reference)",
+      "mitre": "T1557",
+      "note": "Credential relay on LAN."
+    },
+    {
+      "type": "tool",
+      "value": "crackmapexec",
+      "label": "CrackMapExec lateral movement swiss-army knife",
+      "severity": "critical",
+      "source": "Public tooling (training reference)",
+      "mitre": "T1021.002",
+      "note": "SMB spraying & enumeration."
+    },
+    {
+      "type": "tool",
+      "value": "mimipenguin",
+      "label": "Mimipenguin Linux memory dumper",
+      "severity": "high",
+      "source": "Public tooling (training reference)",
+      "mitre": "T1003.008",
+      "note": "Unix counterpart of mimikatz."
+    },
+    {
+      "type": "keyword",
+      "value": "verify your account immediately",
+      "label": "Urgency phishing pattern",
+      "severity": "medium",
+      "source": "TraceVault phishing patterns",
+      "mitre": "T1566.002",
+      "note": "Classic credential-lure phrasing."
+    },
+    {
+      "type": "keyword",
+      "value": "your password will expire",
+      "label": "Password-expiry lure pattern",
+      "severity": "medium",
+      "source": "TraceVault phishing patterns",
+      "mitre": "T1566.002",
+      "note": "Social-engineering pretext."
+    },
+    {
+      "type": "keyword",
+      "value": "unusual sign-in activity",
+      "label": "Fake security-alert lure",
+      "severity": "medium",
+      "source": "TraceVault phishing patterns",
+      "mitre": "T1566.002",
+      "note": "Mimics provider alerts."
+    },
+    {
+      "type": "keyword",
+      "value": "invoice attached",
+      "label": "Malicious invoice attachment lure",
+      "severity": "medium",
+      "source": "TraceVault phishing patterns",
+      "mitre": "T1566.001",
+      "note": "Macro-document delivery pretext."
+    },
+    {
+      "type": "keyword",
+      "value": "confirm your mailbox",
+      "label": "Mailbox-validation phishing lure",
+      "severity": "medium",
+      "source": "TraceVault phishing patterns",
+      "mitre": "T1566.002",
+      "note": "Seen in faculty phishing drills."
+    }
+  ]
+}

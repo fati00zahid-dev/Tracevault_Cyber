@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceVault — Digital Evidence Chain-of-Custody</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2335e08f' d='M16 2 4 7v9c0 7.2 5 12.4 12 14 7-1.6 12-6.8 12-14V7L16 2z'/%3E%3Cpath fill='%23070c0a' d='M10 15h12v2H10zm0 4h12v2H10zm2-8h8v2h-8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ===================== icon sprite ===================== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5.5v6.1C4 17 7.9 21.4 12 22.5c4.1-1.1 8-5.5 8-10.9V5.5L12 2zm0 2.3 6 2.7v4.6c0 4.4-2.9 7.7-6 8.7-3.1-1-6-4.3-6-8.7V7l6-2.7z"/></symbol>
+  <symbol id="ic-gauge" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4a9 9 0 0 0-9 9 8.9 8.9 0 0 0 1.5 5l1.4-1.4A7 7 0 1 1 19 13c0 1.9-.8 3.6-2 4.9l1.4 1.4A8.9 8.9 0 0 0 21 13a9 9 0 0 0-9-9zm1 4v5.2l3.4 2-1 1.7L11 14.3V8h2z"/></symbol>
+  <symbol id="ic-folder" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6zm2 0v10h14V8H9.8l-2-2H5z"/></symbol>
+  <symbol id="ic-vault" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4V4zm2 2v12h12V6H6zm6 2a4 4 0 0 0-1.9 7.5V17h3.8v-1.5A4 4 0 0 0 12 8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></symbol>
+  <symbol id="ic-compare" viewBox="0 0 24 24"><path fill="currentColor" d="M10 4H4v6h6V4zm0 10H4v6h6v-6zM20 4h-6v6h6V4zm0 10h-6v6h6v-6zM6 6v2h2V6H6zm0 10v2h2v-2H6zM16 6v2h2V6h-2zm0 10v2h2v-2h-2z"/></symbol>
+  <symbol id="ic-chain" viewBox="0 0 24 24"><path fill="currentColor" d="M7 7h4v2H7v6h4v2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm6 0h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4v-2h4V9h-4V7zm-2 2h2v6h-2V9z"/></symbol>
+  <symbol id="ic-radar" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-8-8V2zm0 4a6 6 0 1 0 6 6h-2a4 4 0 1 1-4-4V6zm0 4a2 2 0 1 0 2 2h-2V6.02c.34.03.67.1 1 .21V10zm1.7.3l3.9 3.9-1.4 1.4-3.9-3.9 1.4-1.4z" transform="translate(-1 -1) scale(1.08)"/></symbol>
+  <symbol id="ic-bell" viewBox="0 0 24 24"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-5-1.6-2.4V11a5.4 5.4 0 0 0-4.4-5.3V5a1 1 0 0 0-2 0v.7A5.4 5.4 0 0 0 6.6 11v3.6L5 17v1h14v-1zm-2 1H7v-.3l1.6-2.4V11a3.4 3.4 0 0 1 6.8 0v4.3L17 17.7V18z"/></symbol>
+  <symbol id="ic-file" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h8l4 4v16H6V2zm7 1.5V7h3.5L13 3.5zM8 11h8v1.6H8V11zm0 3.2h8v1.6H8v-1.6zm0 3.2h5v1.6H8v-1.6z"/></symbol>
+  <symbol id="ic-users" viewBox="0 0 24 24"><path fill="currentColor" d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm0 1.8c-3 0-6 1.5-6 3.9V19h12v-2.3c0-2.4-3-3.9-6-3.9zM16.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm.5 1.9c-.7 0-1.4.1-2 .3 1.2.8 2 1.9 2 3.2V19h5v-1.9c0-2.1-2.4-3.4-5-3.4z"/></symbol>
+  <symbol id="ic-logout" viewBox="0 0 24 24"><path fill="currentColor" d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5V3zm6.6 4.6L15.2 9l1.8 1.8H10v2h7L15.2 15l1.4 1.4L21 12l-4.4-4.4z"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.7 10.7l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5z"/></symbol>
+  <symbol id="ic-trash" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9zm4 2v8h1.6v-8H10zm2.4 0v8H14v-8h-1.6z"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></symbol>
+  <symbol id="ic-refresh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 6V3L8 7l4 4V8a4 4 0 1 1-4 4H6a6 6 0 1 0 6-6z"/></symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24"><path fill="currentColor" d="M11 3h2v9.2l3.1-3.1 1.4 1.4L12 16l-5.5-5.5 1.4-1.4L11 12.2V3zM5 19h14v2H5v-2z"/></symbol>
+  <symbol id="ic-print" viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v4H7V3zm10 12h3V9a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6h3v4h8v-4zm-8 2v-4h6v4H9zM7 7h2v2H7V7z"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path fill="currentColor" d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+  <symbol id="ic-key" viewBox="0 0 24 24"><path fill="currentColor" d="M14 2a8 8 0 0 0-7.8 10.2L2 16.4V22h5.6v-2h2v-2h2l1.8-1.8A8 8 0 1 0 14 2zm2.5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></symbol>
+  <symbol id="ic-target" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-8-8V2zm0 4a6 6 0 1 0 6 6h-2a4 4 0 1 1-4-4V6zm0 4a2 2 0 1 0 2 2 2 2 0 0 0-2-2z"/></symbol>
+  <symbol id="ic-upload" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3l5 5h-3v7h-4V8H7l5-5zM5 18h14v2H5v-2z"/></symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9zm3 4a2 2 0 0 1 1 3.73V19h-2v-1.27A2 2 0 0 1 12 14z"/></symbol>
+</svg>
+
+<!-- ===================== toasts ===================== -->
+<div id="toasts" aria-live="polite"></div>
+
+<!-- ===================== login ===================== -->
+<div id="login-view" class="login-screen hidden">
+  <div class="login-card panel">
+    <div class="login-brand">
+      <svg class="login-mark"><use href="#ic-shield"></use></svg>
+      <div>
+        <div class="brand-name">TRACE<span>VAULT</span></div>
+        <div class="brand-sub">DIGITAL EVIDENCE CHAIN-OF-CUSTODY</div>
+      </div>
+    </div>
+    <div class="login-rule"><span>AUTHORIZED PERSONNEL ONLY // ALL ACCESS AUDITED</span></div>
+    <form id="login-form" autocomplete="off">
+      <div id="login-step-pass">
+        <label class="field">
+          <span class="field-label">USERNAME</span>
+          <input id="login-user" name="username" maxlength="64" placeholder="investigator" autocomplete="username">
+        </label>
+        <label class="field">
+          <span class="field-label">PASSWORD</span>
+          <input id="login-pass" name="password" type="password" maxlength="256" placeholder="••••••••••••" autocomplete="current-password">
+        </label>
+        <div id="login-error" class="form-error hidden"></div>
+        <button class="btn primary block" type="submit" id="login-btn">SIGN IN</button>
+      </div>
+      <div id="login-step-2fa" class="hidden">
+        <div class="twofa-banner"><svg><use href="#ic-lock"></use></svg>
+          <span>TWO-FACTOR REQUIRED — enter the 6-digit code from your authenticator app, or a one-time backup recovery code.</span></div>
+        <label class="field">
+          <span class="field-label">AUTHENTICATOR / BACKUP CODE</span>
+          <input id="login-2fa-code" maxlength="20" placeholder="123456  ·  or  a1b2c3d4-e5f6…" autocomplete="one-time-code">
+        </label>
+        <div id="login-2fa-error" class="form-error hidden"></div>
+        <button class="btn primary block" type="submit" id="login-2fa-btn" formnovalidate>VERIFY &amp; SIGN IN</button>
+        <button class="btn ghost block" type="button" id="login-2fa-back">← DIFFERENT ACCOUNT</button>
+      </div>
+    </form>
+    <div class="quick-demo">
+      <div class="quick-demo-label">QUICK DEMO ACCESS</div>
+      <div class="quick-demo-grid">
+        <button class="btn ghost demo-btn" data-user="admin" data-pass="AdminDemo!2026"><svg><use href="#ic-key"></use></svg>ADMIN</button>
+        <button class="btn ghost demo-btn" data-user="investigator" data-pass="InvestigatorDemo!2026"><svg><use href="#ic-search"></use></svg>INVESTIGATOR</button>
+        <button class="btn ghost demo-btn" data-user="viewer" data-pass="ViewerDemo!2026"><svg><use href="#ic-eye"></use></svg>VIEWER</button>
+      </div>
+    </div>
+    <div class="login-foot">v2.0 // CYBER SECURITY EDITION &nbsp;·&nbsp; sessions persist across reloads</div>
+  </div>
+</div>
+
+<!-- ===================== app shell ===================== -->
+<div id="app-view" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <svg class="brand-mark"><use href="#ic-shield"></use></svg>
+      <div class="brand-text">
+        <div class="brand-name">TRACE<span>VAULT</span></div>
+        <div class="brand-sub">CHAIN-OF-CUSTODY LAB</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button class="nav-item active" data-view="overview"><svg><use href="#ic-gauge"></use></svg><span>Command Overview</span></button>
+      <button class="nav-item" data-view="cases"><svg><use href="#ic-folder"></use></svg><span>Case Registry</span></button>
+      <button class="nav-item" data-view="evidence"><svg><use href="#ic-vault"></use></svg><span>Evidence Locker</span></button>
+      <button class="nav-item" data-view="comparator"><svg><use href="#ic-compare"></use></svg><span>Two-File Comparator</span></button>
+      <button class="nav-item" data-view="audit"><svg><use href="#ic-chain"></use></svg><span>Custody Audit Trail</span></button>
+      <button class="nav-item" data-view="ioc"><svg><use href="#ic-radar"></use></svg><span>IOC Watchlist</span></button>
+      <button class="nav-item" data-view="threats"><svg><use href="#ic-target"></use></svg><span>Threat Archive</span></button>
+      <button class="nav-item" data-view="alerts"><svg><use href="#ic-bell"></use></svg><span>Security Alerts</span><span class="nav-badge hidden" id="nav-alert-badge">0</span></button>
+      <button class="nav-item" data-view="report"><svg><use href="#ic-file"></use></svg><span>Report Export</span></button>
+      <button class="nav-item" data-view="users" id="nav-users" data-role-min="ADMIN"><svg><use href="#ic-users"></use></svg><span>User Management</span></button>
+      <button class="nav-item" data-view="security" id="nav-security" data-role-min="ADMIN"><svg><use href="#ic-lock"></use></svg><span>Security Center</span></button>
+    </nav>
+    <div class="side-foot">
+      <button class="chain-chip" id="chain-chip" title="Verify audit chain">
+        <span class="chain-dot" id="chain-dot"></span>
+        <span id="chain-text">CHAIN …</span>
+      </button>
+      <div class="ver">TRACEVAULT v2.0 // CYBERSEC</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="top-title">
+        <h1 id="view-title">Command Overview</h1>
+        <div id="view-sub" class="view-sub">Live laboratory status</div>
+      </div>
+      <div class="top-right">
+        <span class="live-chip" id="live-chip" title="Dashboard refreshes automatically"><span class="live-dot"></span>LIVE</span>
+        <span class="clock" id="utc-clock">--:--:-- UTC</span>
+        <button class="icon-btn" id="bell-btn" title="Security alerts"><svg><use href="#ic-bell"></use></svg><span class="badge-count hidden" id="bell-badge">0</span></button>
+        <div class="user-chip">
+          <span class="avatar" id="user-avatar">?</span>
+          <span class="user-meta"><b id="user-name">—</b><i id="user-role" class="role-pill">—</i></span>
+        </div>
+        <button class="btn ghost sm" id="logout-btn" title="Sign out"><svg><use href="#ic-logout"></use></svg>EXIT</button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- ============ OVERVIEW ============ -->
+      <section class="view" id="view-overview">
+        <div class="stat-grid">
+          <div class="panel stat-card"><div class="stat-label">TOTAL CASES</div><div class="stat-value" id="st-cases">–</div><div class="stat-sub" id="st-cases-sub">–</div></div>
+          <div class="panel stat-card"><div class="stat-label">EVIDENCE ITEMS</div><div class="stat-value" id="st-evidence">–</div><div class="stat-sub" id="st-evidence-sub">–</div></div>
+          <div class="panel stat-card ok-edge"><div class="stat-label">INTACT</div><div class="stat-value accent" id="st-intact">–</div><div class="stat-sub">last verification passed</div></div>
+          <div class="panel stat-card bad-edge"><div class="stat-label">TAMPERED</div><div class="stat-value danger" id="st-tampered">–</div><div class="stat-sub">hash mismatch detected</div></div>
+          <div class="panel stat-card"><div class="stat-label">CUSTODY TRANSFERS</div><div class="stat-value" id="st-transfers">–</div><div class="stat-sub">recorded handovers</div></div>
+          <div class="panel stat-card warn-edge"><div class="stat-label">SECURITY ALERTS</div><div class="stat-value warn" id="st-alerts">–</div><div class="stat-sub">logins · RBAC · IOC · tamper</div></div>
+          <div class="panel stat-card chain-card">
+            <div class="stat-label">AUDIT CHAIN</div>
+            <div class="chain-verdict" id="st-chain">…</div>
+            <div class="stat-sub" id="st-chain-sub">verifying ledger links</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h2><svg><use href="#ic-chain"></use></svg>RECENT ACTIVITY</h2><button class="btn ghost sm" data-goto="audit">OPEN TRAIL</button></div>
+            <ul class="feed" id="ov-recent"><li class="empty">No activity yet</li></ul>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2><svg><use href="#ic-bell"></use></svg>SECURITY ALERTS</h2><button class="btn ghost sm" data-goto="alerts">VIEW ALL</button></div>
+            <ul class="feed" id="ov-alerts"><li class="empty">No security alerts</li></ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h2><svg><use href="#ic-folder"></use></svg>ACTIVE CASES</h2></div>
+          <div class="table-wrap"><table class="table" id="ov-cases">
+            <thead><tr><th>ID</th><th>TITLE</th><th>INCIDENT</th><th>STATUS</th><th>LEAD</th><th>OPENED</th></tr></thead>
+            <tbody><tr><td colspan="6" class="empty">No cases</td></tr></tbody>
+          </table></div>
+          <div class="quick-actions">
+            <button class="btn primary" id="qa-new-case" data-role-min="INVESTIGATOR"><svg><use href="#ic-plus"></use></svg>NEW CASE</button>
+            <button class="btn" id="qa-register" data-role-min="INVESTIGATOR"><svg><use href="#ic-vault"></use></svg>REGISTER EVIDENCE</button>
+            <button class="btn" id="qa-compare" data-role-min="INVESTIGATOR"><svg><use href="#ic-compare"></use></svg>RUN COMPARISON</button>
+            <button class="btn" id="qa-export" data-role-min="INVESTIGATOR"><svg><use href="#ic-download"></use></svg>EXPORT REPORT</button>
+            <button class="btn ghost" id="qa-verify-chain"><svg><use href="#ic-check"></use></svg>VERIFY CHAIN</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CASES ============ -->
+      <section class="view hidden" id="view-cases">
+        <div class="panel toolbar">
+          <div class="search-box"><svg><use href="#ic-search"></use></svg><input id="case-search" placeholder="Search id, title, incident, lead…"></div>
+          <select id="case-status-filter" class="select">
+            <option value="">ALL STATUSES</option>
+            <option value="OPEN">OPEN</option>
+            <option value="UNDER_INVESTIGATION">UNDER INVESTIGATION</option>
+            <option value="CLOSED">CLOSED</option>
+          </select>
+          <button class="btn ghost" id="cases-refresh"><svg><use href="#ic-refresh"></use></svg>REFRESH</button>
+          <button class="btn primary" id="cases-new" data-role-min="INVESTIGATOR"><svg><use href="#ic-plus"></use></svg>NEW CASE</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap"><table class="table" id="cases-table">
+            <thead><tr><th>ID</th><th>TITLE</th><th>INCIDENT</th><th>STATUS</th><th>LEAD</th><th>OPENED</th><th class="actions-col">ACTIONS</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <div class="table-foot" id="cases-count"></div>
+        </div>
+      </section>
+
+      <!-- ============ EVIDENCE ============ -->
+      <section class="view hidden" id="view-evidence">
+        <div class="panel toolbar">
+          <div class="search-box"><svg><use href="#ic-search"></use></svg><input id="ev-search" placeholder="Search id, name, hash, custodian…"></div>
+          <select id="ev-status-filter" class="select">
+            <option value="">ALL STATES</option>
+            <option value="INTACT">INTACT</option>
+            <option value="TAMPERED">TAMPERED</option>
+            <option value="UNVERIFIED">UNVERIFIED</option>
+          </select>
+          <select id="ev-ioc-filter" class="select">
+            <option value="">IOC: ALL</option>
+            <option value="1">FLAGGED ONLY</option>
+          </select>
+          <button class="btn ghost" id="ev-refresh"><svg><use href="#ic-refresh"></use></svg>REFRESH</button>
+          <button class="btn primary" id="ev-register" data-role-min="INVESTIGATOR"><svg><use href="#ic-plus"></use></svg>REGISTER EVIDENCE</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap"><table class="table" id="ev-table">
+            <thead><tr><th>ID</th><th>NAME / CASE</th><th>STATE</th><th>SIZE</th><th>ENTROPY</th><th>SHA-256</th><th>FLAGS</th><th>CUSTODIAN</th><th class="actions-col">ACTIONS</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <div class="table-foot" id="ev-count"></div>
+        </div>
+      </section>
+
+      <!-- ============ COMPARATOR ============ -->
+      <section class="view hidden" id="view-comparator">
+        <div class="cmp-grid">
+          <div class="panel cmp-side" id="cmp-baseline-panel">
+            <div class="panel-head"><h2 class="cmp-tag baseline-tag">BASELINE / SOURCE</h2></div>
+            <div class="mode-tabs"><button class="mode-tab active" data-side="baseline" data-mode="file">FILE</button><button class="mode-tab" data-side="baseline" data-mode="text">PASTED TEXT</button></div>
+            <div class="mode-pane" id="baseline-file-pane">
+              <label class="drop"><input type="file" id="baseline-file"><svg><use href="#ic-file"></use></svg><span id="baseline-file-label">Select source file…</span></label>
+            </div>
+            <div class="mode-pane hidden" id="baseline-text-pane">
+              <textarea id="baseline-text" rows="7" placeholder="Paste the known-good source content here…"></textarea>
+            </div>
+            <div class="cmp-meta" id="baseline-meta"></div>
+          </div>
+          <div class="cmp-vs"><div class="vs-badge">VS</div></div>
+          <div class="panel cmp-side" id="cmp-target-panel">
+            <div class="panel-head"><h2 class="cmp-tag target-tag">TARGET / SUSPECT</h2></div>
+            <div class="mode-tabs"><button class="mode-tab active" data-side="target" data-mode="file">FILE</button><button class="mode-tab" data-side="target" data-mode="text">PASTED TEXT</button></div>
+            <div class="mode-pane" id="target-file-pane">
+              <label class="drop"><input type="file" id="target-file"><svg><use href="#ic-file"></use></svg><span id="target-file-label">Select suspect file…</span></label>
+            </div>
+            <div class="mode-pane hidden" id="target-text-pane">
+              <textarea id="target-text" rows="7" placeholder="Paste the suspect content here…"></textarea>
+            </div>
+            <div class="cmp-meta" id="target-meta"></div>
+          </div>
+        </div>
+        <div class="cmp-controls">
+          <button class="btn primary lg" id="cmp-run" data-role-min="INVESTIGATOR"><svg><use href="#ic-compare"></use></svg>COMPARE NOW</button>
+          <div class="cmp-note">Digests, sizes and entropy are computed server-side. Raw file bytes are never stored by the comparator.</div>
+        </div>
+        <div class="panel hidden" id="cmp-result">
+          <div class="panel-head"><h2>COMPARISON RESULT</h2><span class="stamp" id="cmp-stamp"></span></div>
+          <div class="verdict-banner" id="cmp-verdict"></div>
+          <div class="cmp-cols" id="cmp-cols"></div>
+          <div class="record-row">
+            <label class="field grow"><span class="field-label">REASON / NOTE FOR CUSTODY LOG</span>
+              <input id="cmp-reason" maxlength="1000" placeholder="e.g., Suspect copy diverges from sealed baseline after transfer"></label>
+            <button class="btn primary" id="cmp-record" data-role-min="INVESTIGATOR" disabled><svg><use href="#ic-chain"></use></svg>RECORD RESULT TO CUSTODY LOG</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ AUDIT ============ -->
+      <section class="view hidden" id="view-audit">
+        <div class="panel toolbar">
+          <select id="audit-action-filter" class="select"><option value="">ALL EVENT TYPES</option></select>
+          <div class="search-box"><svg><use href="#ic-search"></use></svg><input id="audit-actor" placeholder="Actor"></div>
+          <div class="search-box"><svg><use href="#ic-search"></use></svg><input id="audit-target" placeholder="Case / evidence ID"></div>
+          <div class="search-box wide"><svg><use href="#ic-search"></use></svg><input id="audit-q" placeholder="Free text search (reason, custodian…)"></div>
+          <select id="audit-limit" class="select"><option value="100">LAST 100</option><option value="200" selected>LAST 200</option><option value="500">LAST 500</option><option value="2000">LAST 2000</option></select>
+          <button class="btn ghost" id="audit-refresh"><svg><use href="#ic-refresh"></use></svg>REFRESH</button>
+          <button class="btn primary" id="audit-verify"><svg><use href="#ic-check"></use></svg>VERIFY AUDIT CHAIN INTEGRITY</button>
+        </div>
+        <div class="chain-banner hidden" id="chain-banner"></div>
+        <div class="panel">
+          <div class="table-wrap"><table class="table audit-table" id="audit-table">
+            <thead><tr><th>#</th><th>TIMESTAMP (UTC)</th><th>EVENT</th><th>ACTOR</th><th>TARGET</th><th>REASON / DETAIL</th><th>HASH LINK</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <div class="table-foot" id="audit-count"></div>
+        </div>
+      </section>
+
+      <!-- ============ IOC ============ -->
+      <section class="view hidden" id="view-ioc">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h2><svg><use href="#ic-radar"></use></svg>LOCAL IOC CHECK</h2></div>
+            <p class="hint">Check an evidence hash, an IP address, a domain or free text against the built-in local watchlist. Checks run entirely on this host.</p>
+            <label class="field"><span class="field-label">HASH / IP / TEXT TO SCAN</span>
+              <textarea id="ioc-input" rows="6" placeholder="e.g. 275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f&#10;185.220.101.1&#10;host tried to reach c2.example after running mimikatz"></textarea>
+            </label>
+            <div class="row-actions">
+              <button class="btn primary" id="ioc-run"><svg><use href="#ic-search"></use></svg>CHECK AGAINST WATCHLIST</button>
+              <button class="btn ghost" id="ioc-eicar">USE EICAR SAMPLE</button>
+              <button class="btn ghost" id="ioc-clear">CLEAR</button>
+            </div>
+            <div id="ioc-result"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>WATCHLIST STATUS</h2><span class="stamp" id="ioc-updated"></span></div>
+            <div class="ioc-counts" id="ioc-counts"></div>
+            <p class="hint" id="ioc-note"></p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>INDICATOR WATCHLIST</h2><span class="stamp" id="ioc-filter-count"></span></div>
+          <div class="panel toolbar sub-toolbar">
+            <select id="ioc-type-filter" class="select">
+              <option value="">ALL TYPES</option>
+              <option value="hash">HASH</option><option value="ip">IP / CIDR</option>
+              <option value="domain">DOMAIN</option><option value="keyword">KEYWORD</option>
+              <option value="extension">EXTENSION</option><option value="lolbin">LOLBIN</option>
+              <option value="tool">TOOL</option>
+            </select>
+            <select id="ioc-sev-filter" class="select">
+              <option value="">ALL SEVERITIES</option>
+              <option value="critical">CRITICAL</option><option value="high">HIGH</option>
+              <option value="medium">MEDIUM</option><option value="low">LOW</option>
+            </select>
+            <select id="ioc-status-filter" class="select">
+              <option value="">ALL STATES</option>
+              <option value="enabled">ENABLED</option><option value="disabled">DISABLED</option>
+            </select>
+            <div class="search-box"><svg><use href="#ic-search"></use></svg><input id="ioc-source-filter" placeholder="Source…"></div>
+            <span style="flex:1"></span>
+            <button class="btn ghost" id="ioc-export-json" title="Download full watchlist (JSON)"><svg><use href="#ic-download"></use></svg>JSON</button>
+            <button class="btn ghost" id="ioc-export-csv" title="Download full watchlist (CSV)"><svg><use href="#ic-download"></use></svg>CSV</button>
+            <button class="btn ghost" id="ioc-import" data-role-min="INVESTIGATOR"><svg><use href="#ic-upload"></use></svg>IMPORT</button>
+            <button class="btn ghost" id="ioc-rescan" data-role-min="INVESTIGATOR"><svg><use href="#ic-refresh"></use></svg>RE-SCAN ALL EVIDENCE</button>
+            <button class="btn primary" id="ioc-add" data-role-min="INVESTIGATOR"><svg><use href="#ic-plus"></use></svg>ADD INDICATOR</button>
+          </div>
+          <div class="table-wrap"><table class="table" id="ioc-table">
+            <thead><tr><th>TYPE</th><th>INDICATOR</th><th>DESCRIPTION</th><th>SEVERITY</th><th>MITRE</th><th>SOURCE</th><th>STATE</th><th class="actions-col">ACTIONS</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+          <div class="table-foot" id="ioc-table-foot"></div>
+        </div>
+      </section>
+
+      <!-- ============ ALERTS ============ -->
+      <section class="view hidden" id="view-alerts">
+        <div class="panel toolbar">
+          <select id="alert-filter" class="select">
+            <option value="">ALL ALERT TYPES</option>
+            <option value="FAILED_LOGIN">FAILED LOGIN</option>
+            <option value="LOGIN_LOCKOUT">LOCKOUT</option>
+            <option value="UNAUTHORIZED_ACTION_ATTEMPT">UNAUTHORIZED ACTION</option>
+            <option value="IOC_MATCH">IOC MATCH</option>
+            <option value="VERIFIED_INTEGRITY">TAMPERED EVIDENCE</option>
+            <option value="TWOFA_FAILURE">2FA FAILURE</option>
+            <option value="TWOFA_LOCKOUT">2FA LOCKOUT</option>
+            <option value="LOGIN_NEW_DEVICE">NEW DEVICE LOGIN</option>
+            <option value="CONCURRENT_SESSION_ALERT">CONCURRENT SESSIONS</option>
+            <option value="STEP_UP_DENIED">STEP-UP DENIED</option>
+          </select>
+          <div class="search-box"><svg><use href="#ic-search"></use></svg><input id="alert-q" placeholder="Filter alerts…"></div>
+          <button class="btn ghost" id="alerts-refresh"><svg><use href="#ic-refresh"></use></svg>REFRESH</button>
+          <div class="alert-chips" id="alert-chips"></div>
+        </div>
+        <div class="panel">
+          <ul class="alert-list" id="alerts-list"><li class="empty">No security alerts</li></ul>
+          <div class="table-foot" id="alerts-count"></div>
+        </div>
+      </section>
+
+      <!-- ============ THREAT ARCHIVE ============ -->
+      <section class="view hidden" id="view-threats">
+        <div class="panel toolbar">
+          <div class="search-box wide"><svg><use href="#ic-search"></use></svg><input id="threat-search" placeholder="Search attack name, year, actor, vector, sector, IOC, technique…"></div>
+          <select id="threat-cat-filter" class="select"><option value="">ALL CATEGORIES</option></select>
+          <button class="btn ghost" id="threats-refresh"><svg><use href="#ic-refresh"></use></svg>REFRESH</button>
+        </div>
+        <div class="threat-grid" id="threat-grid"><div class="empty">LOADING ARCHIVE…</div></div>
+        <p class="hint">Reference archive of major real-world intrusions — open any card for the full breakdown (attack chain, key IOCs / MITRE ATT&amp;CK TTPs, forensic artifacts, lessons learned) and link your TRACEVAULT cases to an attack archetype.</p>
+      </section>
+
+      <!-- ============ REPORT ============ -->
+      <section class="view hidden" id="view-report">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h2><svg><use href="#ic-file"></use></svg>PER-CASE FORENSIC REPORT</h2></div>
+            <p class="hint">NIST SP 800-86 / ISO 27037 inspired single-case report: header &amp; metadata with unique Report ID, executive summary &amp; scope, evidence inventory, chain-of-custody timeline, integrity + audit-chain verdict, IOC/threat hits, HMAC-SHA256 signature block and sign-off lines. Export as JSON or open the printable HTML (print-to-PDF).</p>
+            <label class="field"><span class="field-label">SELECT CASE</span>
+              <select id="rep-case" class="select" style="width:100%"><option value="">LOADING CASES…</option></select>
+            </label>
+            <div class="row-actions">
+              <button class="btn primary" id="rep-case-download" data-role-min="INVESTIGATOR"><svg><use href="#ic-download"></use></svg>GENERATE REPORT (JSON)</button>
+              <button class="btn" id="rep-case-html" data-role-min="INVESTIGATOR"><svg><use href="#ic-print"></use></svg>PRINTABLE HTML / PDF</button>
+            </div>
+            <div id="rep-case-meta" class="rep-meta hidden"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2><svg><use href="#ic-file"></use></svg>GLOBAL CHAIN-OF-CUSTODY EXPORT</h2></div>
+            <p class="hint">Complete JSON report — case registry, evidence metadata with SHA-256 baselines, integrity states, and the full hash-chained audit ledger. Signed with <b>HMAC-SHA256</b>; any modification after export is rejected by the verifier. Raw evidence bytes are never included.</p>
+            <div class="row-actions">
+              <button class="btn primary" id="rep-download" data-role-min="INVESTIGATOR"><svg><use href="#ic-download"></use></svg>GENERATE &amp; DOWNLOAD JSON</button>
+              <button class="btn" id="rep-print" data-role-min="INVESTIGATOR"><svg><use href="#ic-print"></use></svg>PRINTABLE SUMMARY</button>
+            </div>
+            <div id="rep-meta" class="rep-meta hidden"></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h2><svg><use href="#ic-key"></use></svg>SIGNATURE VERIFICATION</h2></div>
+            <p class="hint">Re-open an exported report file here (global or per-case). The server re-computes the HMAC over the canonical body and rejects tampered or foreign reports — returning the case ID the report belongs to.</p>
+            <label class="drop"><input type="file" id="rep-file" accept="application/json,.json"><svg><use href="#ic-file"></use></svg><span id="rep-file-label">Select an exported report file…</span></label>
+            <div class="row-actions"><button class="btn primary" id="rep-verify" disabled><svg><use href="#ic-check"></use></svg>VERIFY REPORT SIGNATURE</button></div>
+            <div id="rep-verify-result"></div>
+            <div class="or-rule"><span>OR VERIFY BY REPORT ID</span></div>
+            <div class="row-actions" style="padding:0">
+              <label class="field grow"><span class="field-label">REPORT ID (64 hex)</span>
+                <input id="rep-rid" maxlength="64" placeholder="e.g. 311d3c5dbbc012f4…"></label>
+              <button class="btn" id="rep-verify-rid"><svg><use href="#ic-search"></use></svg>LOOK UP &amp; VERIFY</button>
+            </div>
+            <div id="rep-rid-result"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2><svg><use href="#ic-chain"></use></svg>REPORT HISTORY</h2>
+              <button class="btn ghost sm" id="rep-history-refresh"><svg><use href="#ic-refresh"></use></svg>REFRESH</button></div>
+            <div class="table-wrap"><table class="table" id="rep-history">
+              <thead><tr><th>REPORT ID</th><th>KIND</th><th>CASE</th><th>GENERATED</th><th class="actions-col">ACTIONS</th></tr></thead>
+              <tbody><tr><td colspan="5" class="empty">NO REPORTS GENERATED YET</td></tr></tbody>
+            </table></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>WHAT THE REPORT CONTAINS</h2></div>
+          <div class="rep-spec">
+            <div class="spec-item"><b>1 · case header</b> case_id · title · status · lead · unique <b>report_id</b> · generated_at</div>
+            <div class="spec-item"><b>2 · executive summary</b> scope · evidence totals · intact/tampered counts</div>
+            <div class="spec-item"><b>3 · evidence inventory</b> id · filename/type · size · MIME · entropy · SHA-256 · integrity · ENC/IOC flags</div>
+            <div class="spec-item"><b>4 · custody timeline</b> registered · transfers · verifications — each with event hash links</div>
+            <div class="spec-item"><b>5 · integrity</b> per-item verification results + full audit-chain verdict for the case</div>
+            <div class="spec-item"><b>6 · IOC / threat intel</b> watchlist hits + linked historical attack archetypes</div>
+            <div class="spec-item"><b>7 · signature</b> HMAC-SHA256 key_id · value + sign-off lines (Lead Investigator · Reviewing Supervisor · Date)</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ USERS (admin) ============ -->
+      <section class="view hidden" id="view-users">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h2><svg><use href="#ic-users"></use></svg>USER DIRECTORY</h2><button class="btn ghost sm" id="users-refresh"><svg><use href="#ic-refresh"></use></svg>REFRESH</button></div>
+            <div class="table-wrap"><table class="table" id="users-table">
+              <thead><tr><th>USERNAME</th><th>ROLE</th><th>CREATED</th></tr></thead><tbody></tbody>
+            </table></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2><svg><use href="#ic-key"></use></svg>CREATE / UPDATE USER</h2></div>
+            <form id="user-form">
+              <label class="field"><span class="field-label">USERNAME</span><input id="u-name" maxlength="64" required placeholder="3-64 chars: letters . _ -"></label>
+              <label class="field"><span class="field-label">PASSWORD <i>(min 12 chars — leave blank to keep current on update)</i></span><input id="u-pass" type="password" maxlength="256" placeholder="••••••••••••"></label>
+              <label class="field"><span class="field-label">ROLE</span>
+                <select id="u-role" class="select"><option>VIEWER</option><option>INVESTIGATOR</option><option>ADMIN</option></select>
+              </label>
+              <div class="row-actions"><button class="btn primary" type="submit"><svg><use href="#ic-check"></use></svg>SAVE USER</button></div>
+              <p class="hint">Role or password changes revoke that account's active sessions immediately. You cannot modify your own account.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SECURITY CENTER (admin) ============ -->
+      <section class="view hidden" id="view-security">
+        <div class="grid-2">
+          <div class="panel" id="sec-2fa-panel">
+            <div class="panel-head"><h2><svg><use href="#ic-lock"></use></svg>TWO-FACTOR AUTHENTICATION (TOTP)</h2></div>
+            <div id="sec-2fa-body"><p class="hint">Loading 2FA status…</p></div>
+          </div>
+          <div class="panel" id="sec-stepup-panel">
+            <div class="panel-head"><h2><svg><use href="#ic-key"></use></svg>STEP-UP RE-AUTHENTICATION</h2></div>
+            <div id="sec-stepup-body"><p class="hint">Loading step-up status…</p></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2><svg><use href="#ic-users"></use></svg>ACTIVE SESSIONS</h2>
+            <button class="btn ghost sm" id="sessions-refresh"><svg><use href="#ic-refresh"></use></svg>REFRESH</button></div>
+          <div class="table-wrap"><table class="table" id="sessions-table">
+            <thead><tr><th>DEVICE / USER-AGENT</th><th>IP</th><th>SIGNED IN (UTC)</th><th>EXPIRES (UTC)</th><th>STATUS</th><th class="actions-col">ACTIONS</th></tr></thead>
+            <tbody><tr><td colspan="6" class="empty">LOADING…</td></tr></tbody>
+          </table></div>
+          <div class="table-foot" id="sessions-count"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===================== modals ===================== -->
+<div class="modal-backdrop hidden" id="modal-backdrop">
+  <div class="modal panel" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3 id="modal-title">—</h3><button class="icon-btn" id="modal-close">✕</button></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- printable report sheet -->
+<div id="print-sheet"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
